@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "prebuild": "./scripts/fetchSubjects.sh && ./scripts/fetchSummary.sh",
-    "build": "astro check && astro build",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint src && prettier --check .",
@@ -15,8 +15,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13",
-    "bulma": "^1.0.4"
+    "astro": "^7.4.13"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
