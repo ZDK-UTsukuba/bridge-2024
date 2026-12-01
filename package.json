@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "bulma": "^1.0.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
