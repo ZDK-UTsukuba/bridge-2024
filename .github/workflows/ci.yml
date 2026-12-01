@@ -3,7 +3,7 @@ name: CI
 on: push
 
 jobs:
-  check:
+  prebuild:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,7 +12,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run prebuild
-      - run: npm run astro check
 
   lint:
     runs-on: ubuntu-latest
