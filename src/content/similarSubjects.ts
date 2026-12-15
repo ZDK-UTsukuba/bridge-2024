@@ -25,7 +25,7 @@ const safeGetProperty = (
 ): ValuesByPeriod<ScoreValue> | undefined => {
   const value = (subject as unknown as Record<string, unknown>)[key];
 
-  const schema = z.record(
+  const schema = z.partialRecord(
     z.enum(subjectPeriods),
     z
       .object({
