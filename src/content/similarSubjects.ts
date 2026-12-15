@@ -1,4 +1,4 @@
-import { z } from "astro:content";
+import { z } from "astro/zod";
 import { subjectMap } from "./subjectsDataAll";
 import { subjectsData } from "./subjectsSchema";
 import type { ModuleTimeTable, TimeTable } from "./subjectsSchema";

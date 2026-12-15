@@ -1,4 +1,4 @@
-import { z } from "astro:content";
+import { z } from "astro/zod";
 import summaryJson from "./class/summary2025spring.json";
 import {
   basicCommentSchema,
@@ -88,7 +88,7 @@ const normalizeGeneralSubject = (
     subject_term: source.subject.subject_term,
     subject_affiliation: source.subject.subject_affiliation,
     subject_category: source.subject.subject_category,
-    comment: source.subject.comment.map(commentWithoutCode),
+    comment: source.subject.comment,
     teachers_email_response_evaluation: null,
     credit_earnability: aggregateScore(source.subject.credit_earnability),
     credit_fairness: null,

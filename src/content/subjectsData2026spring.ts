@@ -1,4 +1,4 @@
-import { z } from "astro:content";
+import { z } from "astro/zod";
 import summaryJson from "./class/summary2026spring.json";
 import {
   basicCommentSchema,

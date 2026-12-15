@@ -1,4 +1,4 @@
-import { z } from "astro:content";
+import { z } from "astro/zod";
 
 export const scoreSummarySchema = z
   .object({
@@ -13,6 +13,8 @@ export const basicCommentSchema = z
     comment: z.string(),
   })
   .strict();
+
+export const commentWithSubjectCodeSchema = basicCommentSchema.extend({ subject_code: z.string() });
 
 export const booleanSummarySchema = z
   .object({
