@@ -1,4 +1,4 @@
-import { z } from "astro:content";
+import { z } from "astro/zod";
 import subjectsMergedJson from "./class/subjects.merged.json";
 
 type Terms = { text: "春学期"; code: "A" } | { text: "秋学期"; code: "B" };

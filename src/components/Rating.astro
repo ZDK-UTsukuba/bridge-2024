@@ -2,16 +2,16 @@
 import componentStyles from "./Rating.module.scss";
 import Stars from "./Stars.ClassList.astro";
 interface Props {
-  rating: number;
+  rating: number | null;
   reviewCount: number;
 }
 const { rating, reviewCount } = Astro.props;
 ---
 
 <div class={componentStyles.rating}>
-  <Stars num={rating} />
+  <Stars num={rating ?? 0} />
   <div class={componentStyles.value}>
-    {rating.toFixed(1)}
+    {rating?.toFixed(1) ?? "-"}
   </div>
   <div class={componentStyles.reviews}>({reviewCount})</div>
 </div>

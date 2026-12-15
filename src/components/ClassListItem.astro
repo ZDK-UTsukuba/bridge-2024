@@ -1,14 +1,19 @@
 ---
 import { subjectsData } from "../content/subjectsSchema";
-import { subjectMap } from "../content/subjectsData2025";
+import { subjectMap } from "../content/subjectsDataAll";
+import {
+  calcScoreAverageByPeriod,
+  groupedToArray,
+} from "../content/subjectsDataTypes";
 import componentStyles from "./ClassListItem.module.scss";
 import Rating from "./Rating.astro";
 
 interface Props {
   subjectId: string;
+  searchable?: boolean;
 }
 
-const { subjectId } = Astro.props;
+const { subjectId, searchable = false } = Astro.props;
 
 const getKdbByName = (subject: string) => {
   return subjectsData.filter((v) => v.name === subject);
@@ -21,15 +26,6 @@ if (subject == undefined) {
 const kdbs = getKdbByName(subject.name);
 const kdbTeachers = [...new Set(kdbs.flatMap((kdb) => kdb.instructor.value))];
 
-const calcAve = (numOrObj: number | { sum: number; count: number }) => {
-  if (typeof numOrObj === "number") {
-    return numOrObj;
-  }
-  return Number.isNaN(numOrObj.sum / numOrObj.count)
-    ? 0
-    : numOrObj.sum / numOrObj.count;
-};
-
 const colleges: string[] = [
   ...new Set(kdbs.map((v) => v.affiliation.name)),
 ].flatMap((v) => (v ? [v] : []));
@@ -37,17 +33,38 @@ const teachers: {
   name: string;
   image?: string;
 }[] = kdbTeachers.map((teacher) => ({ name: teacher }));
-const rating = calcAve(subject.subject.recommendation_level_of_this_class);
-const reviewCount = subject.subject.comment.length;
+const rating = calcScoreAverageByPeriod(
+  subject.subject.recommendation_level_of_this_class,
+);
+const reviewCount = groupedToArray(subject.subject.num).reduce(
+  (acc, { value }) => acc + value,
+  0,
+);
 
 const getRandomColor = () => {
   return `oklch(75% 0.20 ${Math.random() * 360})`;
 };
 ---
 
-<div class={componentStyles.item}>
+<div
+  class={componentStyles.item}
+  data-search-id={searchable ? subjectId : undefined}
+  data-search-title={searchable ? subject.name : undefined}
+  data-search-review-count={searchable ? reviewCount : undefined}
+  data-search-affiliations={searchable ? JSON.stringify(colleges) : undefined}
+  data-search-fields={searchable
+    ? JSON.stringify([
+        subjectId,
+        ...kdbTeachers,
+        ...groupedToArray(subject.subject.subject_code).flatMap(
+          ({ value }) => value,
+        ),
+        ...kdbs.map((kdb) => kdb.code),
+      ])
+    : undefined}
+>
   <div class={componentStyles.title}>
-    <a href={`/details/${subjectId}`}>{subject.name}</a>
+    <a href={`/details/${encodeURIComponent(subjectId)}`}>{subject.name}</a>
     {
       colleges.map((college) => (
         <span class={componentStyles.category}>{college}</span>

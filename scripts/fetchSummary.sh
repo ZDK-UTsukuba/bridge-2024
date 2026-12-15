@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
-./scripts/fetchSummary2024.sh
-./scripts/fetchSummary2025.sh
+./scripts/fetchSummary2023.sh
+./scripts/fetchSummary2024spring.sh
+./scripts/fetchSummary2025spring.sh
+./scripts/fetchSummary2025fall.sh
+./scripts/fetchSummary2026spring.sh
