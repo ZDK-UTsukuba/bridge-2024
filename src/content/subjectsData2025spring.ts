@@ -1,7 +1,7 @@
 import { z } from "astro/zod";
 import summaryJson from "./class/summary2025spring.json";
 import {
-  basicCommentSchema,
+  commentWithSubjectCodeSchema,
   modernGeneralSurveyShape,
   sportSurveyShape,
 } from "./summarySchemaParts";
@@ -36,7 +36,7 @@ const generalSubjectSchema = z
     subject_term: z.string(),
     subject_affiliation: z.string(),
     subject_category: z.string(),
-    comment: z.array(basicCommentSchema),
+    comment: z.array(commentWithSubjectCodeSchema),
     ...modernGeneralSurveyShape,
   })
   .strict();
