@@ -148,7 +148,9 @@ const similarSubjects = similarSubjectsMap.get(subjectName) || [];
           <YearlyScoreProp
             label="男女比"
             yearlyValues={subject.subject.male_to_female_ratio}
-            formatValue={(value) => `${value} : ${10 - value}`}
+            formatValue={(value) =>
+              `${value.toFixed(1)} : ${(10 - value).toFixed(1)}`
+            }
           />
         )
       }
