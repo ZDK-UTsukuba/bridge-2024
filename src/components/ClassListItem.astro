@@ -33,10 +33,9 @@ const teachers: {
   name: string;
   image?: string;
 }[] = kdbTeachers.map((teacher) => ({ name: teacher }));
-const rating =
-  calcScoreAverageByPeriod(
-    subject.subject.recommendation_level_of_this_class,
-  ) ?? 0;
+const rating = calcScoreAverageByPeriod(
+  subject.subject.recommendation_level_of_this_class,
+);
 const reviewCount = groupedToArray(subject.subject.num).reduce(
   (acc, { value }) => acc + value,
   0,
