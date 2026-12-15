@@ -26,6 +26,16 @@ const labels = {
   グループワーク: "グループワーク",
   発表: "発表",
 };
+const lagacyLabels = {
+  講義: "講義",
+  グループワーク: "グループワーク",
+  発表: "発表",
+  パネルディスカッション: "パネルディスカッション",
+  対話: "対話",
+  オンデマンド: "オンデマンド",
+  レポート提出のみ: "レポート提出のみ",
+};
+
 const values = groupedToArray(data).map(({ year, value }) => ({
   year,
   value,
@@ -68,7 +78,7 @@ const details = values.flatMap(({ year, value }) =>
             />
           ) : (
             <LabelPercent
-              labels={labels}
+              labels={lagacyLabels}
               n={n[year] ?? 0}
               data={{
                 講義: value.講義,
