@@ -14,7 +14,9 @@ export const basicCommentSchema = z
   })
   .strict();
 
-export const commentWithSubjectCodeSchema = basicCommentSchema.extend({ subject_code: z.string() });
+export const commentWithSubjectCodeSchema = basicCommentSchema.extend({
+  subject_code: z.string(),
+});
 
 export const booleanSummarySchema = z
   .object({
