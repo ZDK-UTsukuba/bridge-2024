@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
 ./scripts/fetchSummary2023.sh
 ./scripts/fetchSummary2024spring.sh
